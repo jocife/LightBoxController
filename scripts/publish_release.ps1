@@ -37,7 +37,8 @@ if (-not $Tag) {
 
 Write-Host "Target Release Tag: $Tag" -ForegroundColor Yellow
 
-$installerPath = Join-Path $projectRoot "build\LightBoxController-$Tag-win64.exe"
+$installerVersion = $Tag -replace '^v', ''
+$installerPath = Join-Path $projectRoot "build\LightBoxController-$installerVersion-win64.exe"
 
 # 3. Build the installer if not skipped
 if (-not $SkipBuild) {

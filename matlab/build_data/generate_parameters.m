@@ -3,6 +3,7 @@ clear();
 clc();
 
 %% COLOR MATCHING FUNCTION
+cmf2 = prepare_cmf("resources/ciexyz31_1.csv");
 cmf10 = prepare_cmf("resources/ciexyz64_1.csv");
 
 %% STANDARD VIS SPECIMEN

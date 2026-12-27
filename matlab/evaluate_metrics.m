@@ -6,6 +6,7 @@ function [Mu, Mv, Duv, CRI, CCT, test_spd_out, ref_spd_out] = evaluate_metrics(w
     params = coder.load('build_data/output/parameters.mat');
 
     %% COLOR MATCHING FUNCTION
+    cmf2 = params.cmf2;
     cmf10 = params.cmf10;
 
     %% STANDARD VIS SPECIMEN
@@ -70,8 +71,8 @@ function [Mu, Mv, Duv, CRI, CCT, test_spd_out, ref_spd_out] = evaluate_metrics(w
     [u, v] = calculate_uv1976(spd, cmf10);
     Duv = sqrt((target_il.u - u).^2 + (target_il.v - v).^2);
 
-    CCT = calculate_cct(spd, cmf10);
-    CRI = calculate_cri(spd, target_il, cmf10, tcs_matrix);
+    CCT = calculate_cct(spd, cmf2);
+    CRI = calculate_cri(spd, target_il, cmf2, tcs_matrix);
     
     % Return the SPDs for plotting in the GUI (380-780nm)
     % Return raw (unnormalized) SPDs; the GUI may normalize for display.
